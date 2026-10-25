@@ -3,55 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DecoPulse help</title>
-<meta name="description" content="Help and contact for the DecoPulse app.">
+<title>DecoPulse: swipe, save, shop home décor</title>
+<meta name="description" content="DecoPulse is a free iPhone app for discovering home décor from UK shops. Swipe right on the pieces you love, pass on the rest, and buy straight from the shop.">
+<meta property="og:title" content="DecoPulse: swipe, save, shop home décor">
+<meta property="og:description" content="A free iPhone app for discovering home décor from UK shops.">
+<meta property="og:image" content="https://help.deco-pulse.com/images/deck-light.jpg">
+<meta property="og:url" content="https://help.deco-pulse.com/">
+<meta name="theme-color" content="#f0fdf4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1713" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-  :root { --page: #f0fdf4; --ink: #121c28; --soft: #4b5563; --accent: #006d36; --line: #d7e9dc; }
-  @media (prefers-color-scheme: dark) {
-    :root { --page: #0f1713; --ink: #eef5f0; --soft: #a9b8ae; --accent: #6ee79a; --line: #2a3b31; }
+  /* The app's typeface, served from this site (SIL Open Font License: fonts/OFL.txt). */
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("fonts/HankenGrotesk-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
   }
+  /* The app's colours: light, and dark like the app's dark mode. */
+  :root {
+    --page: #f0fdf4; --card: #ffffff; --ink: #121c28; --soft: #4b5563;
+    --accent: #006d36; --green: #4ade80; --on-green: #005e2d;
+    --line: #d7e9dc; --tint: #e3f6e9; --shadow: rgba(18, 28, 40, .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0f1713; --card: #17221c; --ink: #eef5f0; --soft: #a9b8ae;
+      --accent: #6ee79a; --green: #4ade80; --on-green: #005e2d;
+      --line: #2a3b31; --tint: #1c2b23; --shadow: rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--page); color: var(--ink);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 17px/1.6 "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-text-size-adjust: 100%;
   }
-  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
-  h2 { font-size: 1.25rem; margin: 2.25rem 0 .4rem; }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 750; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
+  h3 { font-size: 1.3rem; font-weight: 700; }
   p, li { color: var(--soft); }
-  ul { padding-left: 1.25rem; }
-  li { margin: .35rem 0; }
   strong { color: var(--ink); }
   a { color: var(--accent); }
-  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
+  img { display: block; max-width: 100%; }
+
+  /* A screenshot shaped like the phone screen it came from (1206 × 2622, round corners). */
+  .phone {
+    width: min(270px, 68vw); aspect-ratio: 1206 / 2622; height: auto;
+    border-radius: 13.5% / 6.2%; object-fit: cover;
+    border: 1px solid var(--line); background: var(--card);
+    box-shadow: 0 24px 60px -18px var(--shadow), 0 2px 6px var(--shadow);
+  }
+
+  /* Top of the page */
+  .top { display: flex; align-items: center; gap: .6rem; padding: 1.25rem 0; }
+  .top img { width: 36px; height: 36px; border-radius: 9px; }
+  .top b { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+  .top nav { margin-left: auto; display: flex; gap: 1.1rem; font-size: .98rem; }
+  .top nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .top nav a:hover { color: var(--accent); }
+
+  .hero { display: grid; gap: 2.5rem; align-items: center; padding: 1.5rem 0 3.5rem; }
+  .hero .lede { font-size: 1.2rem; margin: 1rem 0 1.5rem; max-width: 32rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--green); color: var(--on-green);
+    font-weight: 700; padding: .7rem 1.2rem; border-radius: 999px;
+  }
+  .hero .note { font-size: .95rem; margin: .8rem 0 0; }
+  .stack { position: relative; display: flex; justify-content: center; }
+  .stack .back { display: none; }
+
+  .section { padding: 3.5rem 0; }
+  .section > .intro { max-width: 36rem; margin: 0 0 2rem; }
+  .section > .intro p { font-size: 1.1rem; margin: .6rem 0 0; }
+
+  /* How it works */
+  .steps { display: grid; gap: 3rem; }
+  .step { display: grid; gap: 1.5rem; justify-items: center; align-content: start; text-align: center; }
+  .step .num {
+    display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem;
+    border-radius: 50%; background: var(--green); color: var(--on-green);
+    font-weight: 800; margin-bottom: .6rem;
+  }
+  .step p { margin: .5rem 0 0; max-width: 24rem; }
+
+  /* Make it yours */
+  .yours { display: grid; gap: 2.5rem; align-items: center; justify-items: center; }
+  .features { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; max-width: 32rem; }
+  .features li {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1rem 1.15rem; margin: 0;
+  }
+  .features li strong { display: block; font-size: 1.05rem; margin-bottom: .15rem; }
+
+  /* Help */
+  .help { background: var(--tint); }
+  .help .cols { display: grid; gap: 2rem; }
+  .help h3 { margin: 0 0 .5rem; }
+  .faq { padding-left: 1.15rem; margin: 0; }
+  .faq li { margin: .55rem 0; }
+  .contact p { margin: .4rem 0; }
+
+  footer { padding: 2rem 0 3rem; font-size: .95rem; color: var(--soft); }
+  footer p { margin: .35rem 0; }
+
+  @media (min-width: 760px) {
+    .hero { grid-template-columns: 1.1fr 1fr; padding: 2.5rem 0 4.5rem; }
+    .stack { min-height: 600px; align-items: center; }
+    .stack .back {
+      display: block; position: absolute; width: 230px;
+      transform: translateX(46%) rotate(7deg); opacity: .96;
+    }
+    .stack .front { position: relative; transform: translateX(-18%); }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .phone.small { width: 230px; }
+    .yours { grid-template-columns: auto 1fr; justify-items: start; gap: 3.5rem; }
+    .help .cols { grid-template-columns: 1fr 2fr; gap: 3rem; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>DecoPulse help</h1>
-  <p>DecoPulse is an app for discovering home décor from UK shops. Swipe right to save an item, left to pass.</p>
 
-  <h2>Contact</h2>
-  <p>For help with the app, email <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a>.</p>
-  <p>For anything about your information or privacy, email <a href="mailto:privacy@deco-pulse.com">privacy@deco-pulse.com</a>.</p>
+<div class="wrap">
+  <header class="top">
+    <img src="icon.svg" alt="" width="36" height="36">
+    <b>DecoPulse</b>
+    <nav aria-label="On this page">
+      <a href="#how">How it works</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
 
-  <h2>Common questions</h2>
-  <ul>
-    <li><strong>Do I need an account?</strong> No. Everything works without one. An account backs up your saved items and shows them on your other devices.</li>
-    <li><strong>Where did my saved items go after signing out?</strong> Saved items belong to the account. They come back when you sign in again.</li>
-    <li><strong>How do I delete my account?</strong> In the app: Profile → Delete Account. This removes the account and everything stored with it.</li>
-    <li><strong>How do I delete my swipe history but keep my account?</strong> In the app: Profile → Privacy → Delete My Usage Data.</li>
-    <li><strong>A shop’s link doesn’t open.</strong> The item may have been removed by the shop. The catalogue is refreshed every week.</li>
-    <li><strong>Something is wrong with an item or a shop</strong> (a wrong price, a picture that isn’t the product, a shop that shouldn’t be there). Email <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a> with the item’s name and the shop.</li>
-    <li><strong>Reporting a problem?</strong> Say which version of the app you have: it is at the bottom of the Profile tab.</li>
-  </ul>
+  <section class="hero">
+    <div>
+      <h1>Swipe, save, shop home décor</h1>
+      <p class="lede">DecoPulse is a free iPhone app for discovering home décor from UK shops. Swipe right on the pieces you love, pass on the rest, and buy straight from the shop.</p>
+      <span class="pill">
+        Coming soon to the App Store
+      </span>
+      <p class="note">For iPhone, in the UK. Free, with no adverts.</p>
+    </div>
+    <div class="stack">
+      <img class="phone back" src="images/deck-dark.jpg" alt="The DecoPulse deck in dark mode, showing a flower print" width="600" height="1304">
+      <img class="phone front" src="images/deck-light.jpg" alt="The DecoPulse deck: a card for the print Idol 4 from Drool Art, £25, with buttons to pass, see details and save" width="600" height="1304">
+    </div>
+  </section>
+</div>
 
-  <h2>Credits</h2>
-  <p>Typeface: <a href="https://github.com/marcologous/hanken-grotesk">Hanken Grotesk</a>, used under the SIL Open Font License, Version 1.1.</p>
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>Three steps, and no account needed.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <img class="phone small" src="images/deck-orbs.jpg" alt="A card on the deck: an acrylic orb set, with its price and shop" width="600" height="1304" loading="lazy">
+        <div>
+          <span class="num">1</span>
+          <h3>Swipe</h3>
+          <p>Every card is a real piece from a UK shop: art prints, posters, wall decorations, sculptures and plants, priced in pounds. Swipe right to save, left to pass. Changed your mind? Tap the back arrow.</p>
+        </div>
+      </div>
+      <div class="step">
+        <img class="phone small" src="images/saved-grid.jpg" alt="Saved items as a grid of prints and plants, each with its price and shop" width="600" height="1304" loading="lazy">
+        <div>
+          <span class="num">2</span>
+          <h3>Save</h3>
+          <p>Everything you like waits in Saved, as a list or a grid. Make a free account if you'd like your saves backed up and on your other devices.</p>
+        </div>
+      </div>
+      <div class="step">
+        <img class="phone small" src="images/details-dark.jpg" alt="The details of a money plant from House Plant, with Save and Visit Website buttons" width="600" height="1304" loading="lazy">
+        <div>
+          <span class="num">3</span>
+          <h3>Shop</h3>
+          <p>Tap a piece for more photos and the details, then Visit Website to buy it from the shop, in your phone's browser.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p><a href="privacy/">Privacy policy</a></p>
-  </footer>
-</main>
+<section class="section">
+  <div class="wrap yours">
+    <img class="phone small" src="images/filters.jpg" alt="Filters: categories with Plants picked, and a price limit of under £50" width="600" height="1304" loading="lazy">
+    <div>
+      <div class="intro">
+        <h2>Make it yours</h2>
+      </div>
+      <ul class="features">
+        <li><strong>Only what you're into</strong>Pick your categories and set a budget, and the deck shows just those.</li>
+        <li><strong>New pieces every week</strong>The catalogue is refreshed every Monday, and every link is checked.</li>
+        <li><strong>Light or dark</strong>DecoPulse follows your phone's appearance and text size.</li>
+        <li><strong>Private by default</strong>No adverts and no account needed. A history of your swipes is kept only if you say yes. <a href="privacy/">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section help" id="help">
+  <div class="wrap cols">
+    <div class="contact">
+      <h2>Help</h2>
+      <p>For help with the app, email <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a>.</p>
+      <p>For anything about your information or privacy, email <a href="mailto:privacy@deco-pulse.com">privacy@deco-pulse.com</a>.</p>
+    </div>
+    <div>
+      <h3>Common questions</h3>
+      <ul class="faq">
+        <li><strong>Do I need an account?</strong> No. Everything works without one. An account backs up your saved items and shows them on your other devices.</li>
+        <li><strong>Where do shop links open?</strong> In your phone's browser: Safari, or the one you've chosen instead. You're already signed in to your shops there. Tap DecoPulse at the top left to come back.</li>
+        <li><strong>Can I use DecoPulse outside the UK?</strong> Not yet. It's on the UK App Store, and every shop in it delivers to the UK.</li>
+        <li><strong>Where did my saved items go after signing out?</strong> Saved items belong to the account. They come back when you sign in again.</li>
+        <li><strong>How do I delete my account?</strong> In the app: Profile → Delete Account. This removes the account and everything stored with it.</li>
+        <li><strong>How do I delete my swipe history but keep my account?</strong> In the app: Profile → Privacy → Delete My Usage Data.</li>
+        <li><strong>A shop's link doesn't open.</strong> The item may have been removed by the shop. The catalogue is refreshed every week.</li>
+        <li><strong>Something is wrong with an item or a shop</strong> (a wrong price, a picture that isn't the product, a shop that shouldn't be there). Email <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a> with the item's name and the shop.</li>
+        <li><strong>Reporting a problem?</strong> Say which version of the app you have: it is at the bottom of the Profile tab.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p><a href="privacy/">Privacy policy</a> · <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a></p>
+  <p>Typeface: <a href="https://github.com/marcologous/hanken-grotesk">Hanken Grotesk</a>, used under the SIL Open Font License, Version 1.1. Product photos in the screenshots belong to the shops that sell them.</p>
+</footer>
+
 </body>
 </html>
