@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DecoPulse: swipe, save, shop home décor</title>
 <meta name="description" content="DecoPulse is a free iPhone app for discovering home décor from UK shops. Swipe right on the pieces you love, pass on the rest, and buy straight from the shop.">
+<!-- Safari on an iPhone shows its own "Open / View in App Store" banner for this app. -->
+<meta name="apple-itunes-app" content="app-id=6824313970">
 <meta property="og:title" content="DecoPulse: swipe, save, shop home décor">
 <meta property="og:description" content="A free iPhone app for discovering home décor from UK shops.">
 <meta property="og:image" content="https://help.deco-pulse.com/images/deck-light.jpg">
@@ -68,11 +70,10 @@
 
   .hero { display: grid; gap: 2.5rem; align-items: center; padding: 1.5rem 0 3.5rem; }
   .hero .lede { font-size: 1.2rem; margin: 1rem 0 1.5rem; max-width: 32rem; }
-  .pill {
-    display: inline-flex; align-items: center; gap: .5rem;
-    background: var(--green); color: var(--on-green);
-    font-weight: 700; padding: .7rem 1.2rem; border-radius: 999px;
-  }
+  /* Apple's own "Download on the App Store" badge (Apple Marketing Tools), unaltered:
+     black on the light page, white on the dark one, never smaller than 40 px high. */
+  .store-badge { display: inline-block; border-radius: 9px; }
+  .store-badge img { height: 54px; width: auto; }
   .hero .note { font-size: .95rem; margin: .8rem 0 0; }
   .stack { position: relative; display: flex; justify-content: center; }
   .stack .back { display: none; }
@@ -142,9 +143,12 @@
     <div>
       <h1>Swipe, save, shop home décor</h1>
       <p class="lede">DecoPulse is a free iPhone app for discovering home décor from UK shops. Swipe right on the pieces you love, pass on the rest, and buy straight from the shop.</p>
-      <span class="pill">
-        Coming soon to the App Store
-      </span>
+      <a class="store-badge" href="https://apps.apple.com/gb/app/decopulse/id6824313970">
+        <picture>
+          <source srcset="images/app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+          <img src="images/app-store-badge-black.svg" alt="Download DecoPulse on the App Store" width="162" height="54">
+        </picture>
+      </a>
       <p class="note">For iPhone, in the UK. Free, with no adverts.</p>
     </div>
     <div class="stack">
@@ -231,7 +235,7 @@
 </section>
 
 <footer class="wrap">
-  <p><a href="privacy/">Privacy policy</a> · <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a></p>
+  <p><a href="https://apps.apple.com/gb/app/decopulse/id6824313970">Download DecoPulse on the App Store</a> · <a href="privacy/">Privacy policy</a> · <a href="mailto:support@deco-pulse.com">support@deco-pulse.com</a></p>
   <p>Typeface: <a href="https://github.com/marcologous/hanken-grotesk">Hanken Grotesk</a>, used under the SIL Open Font License, Version 1.1. Product photos in the screenshots belong to the shops that sell them.</p>
 </footer>
 
